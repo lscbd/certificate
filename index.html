@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>সার্টিফিকেট ও প্রশংসাপত্র সফটওয়্যার</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Noto+Serif+Bengali:wght@400;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Anek+Bangla:wght@400;500;600;700;800&family=Tiro+Bangla&family=Baloo+Da+2:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside>
+    <details class="panel" id="tplPanel" open>
+      <summary>টেমপ্লেট ও সার্টিফিকেটের ধরন</summary>
+      <p class="hint" style="margin-top:0">প্রতিটি টেমপ্লেটের সব লেখা, ব্যাকগ্রাউন্ড ও ফিল্ড আলাদাভাবে বদলানো যায়।</p>
+      <label for="tplSelect">সক্রিয় টেমপ্লেট</label>
+      <select id="tplSelect"></select>
+      <div class="row2" style="margin-top:8px">
+        <div>
+          <label for="tplName">টেমপ্লেটের নাম</label>
+          <input type="text" id="tplName">
+        </div>
+        <div>
+          <label for="presetSelect">প্রিসেট থেকে যোগ করুন</label>
+          <select id="presetSelect"></select>
+        </div>
+      </div>
+      <div class="btns">
+        <button class="primary" id="btnTplSave">সংরক্ষণ</button>
+        <button id="btnTplNew">নতুন (কপি)</button>
+        <button id="btnTplDup">কপি</button>
+        <button class="danger" id="btnTplDel">টেমপ্লেট মুছুন</button>
+        <button id="btnTplExport">এক্সপোর্ট</button>
+        <button id="btnTplImport">ইমপোর্ট</button>
+        <input type="file" id="tplImportFile" accept=".json,application/json" hidden>
+      </div>
+    </details>
+
+    <details class="panel">
+      <summary>ব্যাকগ্রাউন্ড ও বর্ডার</summary>
+      <label for="bgType">ব্যাকগ্রাউন্ডের ধরন</label>
+      <select id="bgType">
+        <option value="pattern">প্যাটার্ন</option>
+        <option value="image">ছবি</option>
+        <option value="color">এক রঙ</option>
+        <option value="none">কিছু না</option>
+      </select>
+
+      <div id="bgPatternBox">
+        <label for="bgPattern">প্যাটার্ন</label>
+        <select id="bgPattern">
+          <option value="goldDots">সোনালি ডট</option>
+          <option value="none">কিছু না</option>
+        </select>
+      </div>
+
+      <div id="bgImageBox">
+        <p class="file-picker-heading">ব্যাকগ্রাউন্ড ছবি</p>
+        <div class="file-picker">
+          <input class="file-picker-input" type="file" id="bgImage" accept="image/*" aria-describedby="bgImageFileName">
+          <label class="file-picker-label" for="bgImage">
+            <span class="file-picker-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14.5v3A2.5 2.5 0 0 0 7.5 20h9a2.5 2.5 0 0 0 2.5-2.5v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="file-picker-copy"><strong>ছবি বেছে নিন</strong><small>JPG, PNG, WebP</small></span>
+            <span class="file-picker-arrow" aria-hidden="true">↗</span>
+          </label>
+          <p class="file-picker-name" id="bgImageFileName" role="status">এখনো কোনো ফাইল বেছে নেওয়া হয়নি</p>
+        </div>
+        <div class="row2" style="margin-top:8px">
+          <div>
+            <label for="bgFit">ছবির ফিট</label>
+            <select id="bgFit">
+              <option value="cover">কভার</option>
+              <option value="contain">কনটেইন</option>
+            </select>
+          </div>
+          <div>
+            <label for="bgOpacity">ছবির অস্পষ্টতা</label>
+            <input type="range" id="bgOpacity" min="0" max="1" step="0.05">
+          </div>
+        </div>
+        <div class="btns"><button id="btnBgImageClear">ছবি সরান</button></div>
+      </div>
+
+      <div id="bgColorBox">
+        <label for="bgColor">ব্যাকগ্রাউন্ডের রঙ</label>
+        <input type="color" id="bgColor">
+      </div>
+
+      <div class="row2" style="margin-top:8px">
+        <div>
+          <label for="bgOverlay">ওভারলে রঙ</label>
+          <input type="color" id="bgOverlay">
+        </div>
+        <div>
+          <label for="bgOverlayOpacity">ওভারলের অস্পষ্টতা</label>
+          <input type="range" id="bgOverlayOpacity" min="0" max="1" step="0.05">
+        </div>
+      </div>
+      <div class="btns"><button id="btnOverlayClear">ওভারলে সরান</button></div>
+
+      <hr class="sep">
+      <label><input type="checkbox" id="outerShow"> বাইরের বর্ডার দেখান</label>
+      <div class="row2">
+        <div><label for="outerColor">বাইরের বর্ডারের রঙ</label><input type="color" id="outerColor"></div>
+        <div><label for="outerWidth">মোটা (মিমি)</label><input type="number" id="outerWidth" min="0" max="5" step="0.1"></div>
+      </div>
+      <label for="outerStyle">বাইরের বর্ডারের স্টাইল</label>
+      <select id="outerStyle">
+        <option value="solid">সোজা (Solid)</option>
+        <option value="double">ডাবল (Double)</option>
+        <option value="dotted">ডট (Dotted)</option>
+        <option value="dashed">ড্যাশ (Dashed)</option>
+        <option value="groove">গ্রুভ (Groove)</option>
+        <option value="ridge">রিজ (Ridge)</option>
+        <option value="inset">ইনসেট (Inset)</option>
+        <option value="outset">আউটসেট (Outset)</option>
+      </select>
+      <label><input type="checkbox" id="innerShow"> ভেতরের বর্ডার দেখান</label>
+      <div class="row2">
+        <div><label for="innerColor">ভেতরের বর্ডারের রঙ</label><input type="color" id="innerColor"></div>
+        <div><label for="innerWidth">মোটা (মিমি)</label><input type="number" id="innerWidth" min="0" max="5" step="0.1"></div>
+      </div>
+      <label for="innerStyle">ভেতরের বর্ডারের স্টাইল</label>
+      <select id="innerStyle">
+        <option value="solid">সোজা (Solid)</option>
+        <option value="double">ডাবল (Double)</option>
+        <option value="dotted">ডট (Dotted)</option>
+        <option value="dashed">ড্যাশ (Dashed)</option>
+        <option value="groove">গ্রুভ (Groove)</option>
+        <option value="ridge">রিজ (Ridge)</option>
+        <option value="inset">ইনসেট (Inset)</option>
+        <option value="outset">আউটসেট (Outset)</option>
+      </select>
+      <div class="row2">
+        <div><label for="innerFill">ভেতরের রঙ</label><input type="color" id="innerFill"></div>
+        <div><label for="innerOpacity">ভেতরের অস্পষ্টতা</label><input type="range" id="innerOpacity" min="0" max="1" step="0.05"></div>
+      </div>
+      <p class="hint">ব্যাকগ্রাউন্ড ছবি পুরো দেখা করতে “ভেতরের অস্পষ্টতা” কমিয়ে দিন।</p>
+    </details>
+
+    <details class="panel">
+      <summary>হেডার, লোগো ও প্রতিষ্ঠানের তথ্য</summary>
+      <div class="row2">
+        <div>
+          <label><input type="checkbox" id="showLogoL"> বাম লোগো দেখান</label>
+          <div class="file-picker file-picker--compact">
+            <input class="file-picker-input" type="file" id="logoL" accept="image/*" aria-describedby="logoLFileName">
+            <label class="file-picker-label" for="logoL">
+              <span class="file-picker-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14.5v3A2.5 2.5 0 0 0 7.5 20h9a2.5 2.5 0 0 0 2.5-2.5v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="file-picker-copy"><strong>বাম লোগো বেছে নিন</strong><small>ছবি · PNG, JPG</small></span>
+              <span class="file-picker-arrow" aria-hidden="true">↗</span>
+            </label>
+            <p class="file-picker-name" id="logoLFileName" role="status">কোনো ফাইল বাছাই হয়নি</p>
+          </div>
+          <div class="btns" style="margin-top:6px"><button id="btnLogoLDefault">ডিফল্ট</button><button id="btnLogoLRemove" class="danger">সরান</button></div>
+        </div>
+        <div>
+          <label><input type="checkbox" id="showLogoR"> ডান লোগো দেখান</label>
+          <div class="file-picker file-picker--compact">
+            <input class="file-picker-input" type="file" id="logoR" accept="image/*" aria-describedby="logoRFileName">
+            <label class="file-picker-label" for="logoR">
+              <span class="file-picker-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14.5v3A2.5 2.5 0 0 0 7.5 20h9a2.5 2.5 0 0 0 2.5-2.5v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="file-picker-copy"><strong>ডান লোগো বেছে নিন</strong><small>ছবি · PNG, JPG</small></span>
+              <span class="file-picker-arrow" aria-hidden="true">↗</span>
+            </label>
+            <p class="file-picker-name" id="logoRFileName" role="status">কোনো ফাইল বাছাই হয়নি</p>
+          </div>
+          <div class="btns" style="margin-top:6px"><button id="btnLogoRDefault">ডিফল্ট</button><button id="btnLogoRRemove" class="danger">সরান</button></div>
+        </div>
+      </div>
+      <hr class="sep">
+      <label><input type="checkbox" id="showSchoolLogo"> প্রতিষ্ঠানের নামের পাশে লোগো দেখান</label>
+      <div id="schoolLogoBox">
+        <p class="file-picker-heading">প্রতিষ্ঠানের লোগো</p>
+        <div class="file-picker file-picker--compact">
+          <input class="file-picker-input" type="file" id="schoolLogo" accept="image/*" aria-describedby="schoolLogoFileName">
+          <label class="file-picker-label" for="schoolLogo">
+            <span class="file-picker-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14.5v3A2.5 2.5 0 0 0 7.5 20h9a2.5 2.5 0 0 0 2.5-2.5v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="file-picker-copy"><strong>লোগো বেছে নিন</strong><small>ছবি · PNG, JPG</small></span>
+            <span class="file-picker-arrow" aria-hidden="true">↗</span>
+          </label>
+          <p class="file-picker-name" id="schoolLogoFileName" role="status">কোনো ফাইল বাছাই হয়নি</p>
+        </div>
+        <div class="row2" style="margin-top:8px">
+          <div><label for="schoolLogoSize">লোগোর আকার (মিমি)</label><input type="number" id="schoolLogoSize" min="4" max="20" step="0.5"></div>
+          <div class="btns" style="align-items:end"><button id="btnSchoolLogoRemove" class="danger">সরান</button></div>
+        </div>
+      </div>
+      <label for="hLine1">সরকারের নাম (১ম লাইন)</label>
+      <input type="text" id="hLine1">
+      <label for="hLine2">মন্ত্রণালয় (২য় লাইন)</label>
+      <input type="text" id="hLine2">
+      <label for="hLine3">অধিদপ্তর (৩য় লাইন)</label>
+      <input type="text" id="hLine3">
+      <label for="hSchool">প্রতিষ্ঠানের নাম</label>
+      <input type="text" id="hSchool">
+      <label for="hAddress">ঠিকানা</label>
+      <input type="text" id="hAddress">
+      <label for="hMeta">অতিরিক্ত তথ্য (প্রতিষ্ঠার সন, IPEMIS ইত্যাদি)</label>
+      <input type="text" id="hMeta">
+    </details>
+
+    <details class="panel">
+      <summary>শিরোনাম, তারিখ ও শিক্ষাবর্ষ</summary>
+      <label for="tTitle">সার্টিফিকেটের শিরোনাম</label>
+      <input type="text" id="tTitle">
+      <div class="row2" style="margin-top:8px">
+        <div>
+          <label><input type="checkbox" id="showSerial"> সিরিয়াল নং দেখান</label>
+          <input type="text" id="serialLabel">
+        </div>
+        <div>
+          <label><input type="checkbox" id="showDate"> তারিখ দেখান</label>
+          <input type="text" id="dateLabel">
+        </div>
+        <div><label for="docYear">শিক্ষাবর্ষ</label><input type="text" id="docYear"></div>
+        <div>
+          <label for="docDate">প্রত্যয়নের তারিখ</label>
+          <div class="date-field">
+            <input type="text" id="docDate" placeholder="দিন/মাস/বছর" autocomplete="off">
+            <button type="button" class="date-btn" id="btnDocDateCal" aria-label="ক্যালেন্ডার খুলুন">📅</button>
+            <div class="cal-pop" id="docDateCal" hidden></div>
+          </div>
+        </div>
+        <div><label for="docCls">শ্রেণি</label><input type="text" id="docCls"></div>
+        <div><label for="docExam">মূল্যায়নের নাম</label><input type="text" id="docExam"></div>
+      </div>
+    </details>
+
+    <details class="panel">
+      <summary>মূল লেখা</summary>
+      <label for="bodyIntro">ভূমিকা</label>
+      <input type="text" id="bodyIntro">
+      <label for="bodyParagraph">মূল অনুচ্ছেদ</label>
+      <textarea id="bodyParagraph" style="min-height:120px"></textarea>
+      <label for="bodyBold">বোল্ড টোকেন (কমা দিয়ে)</label>
+      <input type="text" id="bodyBold">
+      <p class="hint">টোকেন: {{name}}, {{father}}, {{mother}}, {{vil}}, {{po}}, {{up}}, {{di}}, {{dob}}, {{dobWords}}, {{roll}}, {{result}}, {{year}}, {{class}}, {{exam}}, {{date}}, {{school}}, {{serial}}</p>
+    </details>
+
+    <details class="panel">
+      <summary>তথ্যের সারি (ফিল্ড)</summary>
+      <p class="hint" style="margin-top:0">প্রতিটি সারিতে লেবেল, কী (token), সারি নম্বর ও প্রস্থ দিন। একই সারি নম্বরের ফিল্ড এক লাইনে বসবে।</p>
+      <div id="fieldEditor"></div>
+      <div class="btns"><button id="btnAddField">নতুন ফিল্ড</button></div>
+    </details>
+
+    <details class="panel">
+      <summary>টেবিল</summary>
+      <label><input type="checkbox" id="tableShow"> টেবিল দেখান</label>
+      <label for="tablePos">অবস্থান</label>
+      <select id="tablePos">
+        <option value="top-right">উপরে ডানে</option>
+        <option value="top-left">উপরে বামে</option>
+      </select>
+      <label for="tableRows">সারি (প্রতি লাইনে একটি, ঘরগুলো | দিয়ে)</label>
+      <textarea id="tableRows" style="min-height:110px"></textarea>
+    </details>
+
+    <details class="panel">
+      <summary>ওয়াটারমার্ক</summary>
+      <label><input type="checkbox" id="wmShow"> ওয়াটারমার্ক দেখান</label>
+      <div class="row2">
+        <div>
+          <label for="wmType">ওয়াটারমার্কের ধরন</label>
+          <select id="wmType">
+            <option value="text">লেখা</option>
+            <option value="image">লোগো/ছবি</option>
+          </select>
+        </div>
+        <div><label for="wmOpacity">অস্পষ্টতা</label><input type="range" id="wmOpacity" min="0" max="1" step="0.05"></div>
+      </div>
+      <div id="wmTextBox">
+        <label for="wmText">ওয়াটারমার্কের লেখা</label>
+        <input type="text" id="wmText" placeholder="{{school}}">
+        <p class="hint">টোকেন ব্যবহার করা যাবে, যেমন {{school}}।</p>
+      </div>
+      <div id="wmImageBox">
+        <p class="file-picker-heading">ওয়াটারমার্ক লোগো/ছবি</p>
+        <div class="file-picker file-picker--compact">
+          <input class="file-picker-input" type="file" id="wmImage" accept="image/*" aria-describedby="wmImageFileName">
+          <label class="file-picker-label" for="wmImage">
+            <span class="file-picker-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14.5v3A2.5 2.5 0 0 0 7.5 20h9a2.5 2.5 0 0 0 2.5-2.5v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="file-picker-copy"><strong>ছবি বেছে নিন</strong><small>ছবি · PNG, JPG</small></span>
+            <span class="file-picker-arrow" aria-hidden="true">↗</span>
+          </label>
+          <p class="file-picker-name" id="wmImageFileName" role="status">কোনো ফাইল বাছাই হয়নি</p>
+        </div>
+        <div class="btns" style="margin-top:6px"><button id="btnWmImageRemove" class="danger">ছবি সরান</button></div>
+      </div>
+      <div class="row2" style="margin-top:8px">
+        <div><label for="wmSize">আকার</label><input type="number" id="wmSize" min="10" max="200" step="1"></div>
+        <div><label for="wmRotation">ঘোরান (ডিগ্রি)</label><input type="number" id="wmRotation" min="-90" max="90" step="1"></div>
+      </div>
+      <label for="wmColor">লেখার রঙ</label>
+      <input type="color" id="wmColor">
+    </details>
+
+    <details class="panel">
+      <summary>স্বাক্ষর ও ফুটার</summary>
+      <label for="sigLeft">বাম স্বাক্ষর (প্রতি লাইনে একটি)</label>
+      <textarea id="sigLeft" style="min-height:70px"></textarea>
+      <div class="row2" style="margin-top:8px">
+        <div><label for="sigDesig">ডান পদবি</label><input type="text" id="sigDesig"></div>
+        <div><label for="sigSchool">প্রতিষ্ঠানের নাম</label><input type="text" id="sigSchool"></div>
+      </div>
+      <label for="sigPlace">স্বাক্ষরের স্থান</label>
+      <input type="text" id="sigPlace">
+      <label for="footer">ফুটার</label>
+      <input type="text" id="footer">
+    </details>
+
+    <details class="panel">
+      <summary>অংশ অনুযায়ী লেখার রঙ</summary>
+      <p class="hint" style="margin-top:0">প্রতি অংশের লেখার রঙ আলাদাভাবে বদলানো যাবে।</p>
+      <div class="row2">
+        <div><label for="cHeader">সরকারি হেডার</label><input type="color" id="cHeader"></div>
+        <div><label for="cSchool">প্রতিষ্ঠানের নাম</label><input type="color" id="cSchool"></div>
+      </div>
+      <div class="row2">
+        <div><label for="cAddress">ঠিকানা</label><input type="color" id="cAddress"></div>
+        <div><label for="cMeta">অতিরিক্ত তথ্য</label><input type="color" id="cMeta"></div>
+      </div>
+      <div class="row2">
+        <div><label for="cSerialDate">সিরিয়াল ও তারিখ</label><input type="color" id="cSerialDate"></div>
+        <div><label for="cTitle">শিরোনাম</label><input type="color" id="cTitle"></div>
+      </div>
+      <div class="row2">
+        <div><label for="cBody">মূল লেখা</label><input type="color" id="cBody"></div>
+        <div><label for="cTable">টেবিল</label><input type="color" id="cTable"></div>
+      </div>
+      <div class="row2">
+        <div><label for="cSign">স্বাক্ষর</label><input type="color" id="cSign"></div>
+        <div><label for="cFooter">ফুটার</label><input type="color" id="cFooter"></div>
+      </div>
+    </details>
+
+    <details class="panel">
+      <summary>ফন্ট</summary>
+      <div class="row2">
+        <div><label for="fontB">লেখার ফন্ট</label><select id="fontB"></select></div>
+        <div><label for="fontH">শিরোনামের ফন্ট</label><select id="fontH"></select></div>
+      </div>
+      <p class="file-picker-heading">নিজের ফন্ট ফাইল (.ttf / .otf / .woff)</p>
+      <div class="file-picker file-picker--compact">
+        <input class="file-picker-input" type="file" id="fontFile" accept=".ttf,.otf,.woff,.woff2" aria-describedby="fontFileName">
+        <label class="file-picker-label" for="fontFile">
+          <span class="file-picker-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14.5v3A2.5 2.5 0 0 0 7.5 20h9a2.5 2.5 0 0 0 2.5-2.5v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="file-picker-copy"><strong>ফন্ট ফাইল বেছে নিন</strong><small>TTF, OTF, WOFF</small></span>
+          <span class="file-picker-arrow" aria-hidden="true">↗</span>
+        </label>
+        <p class="file-picker-name" id="fontFileName" role="status">কোনো ফাইল বাছাই হয়নি</p>
+      </div>
+      <p class="hint">ফাইল দিলে ফন্ট তালিকায় “আমার ফন্ট” আসবে, সেটি বেছে নিন।</p>
+    </details>
+
+    <details class="panel">
+      <summary>নতুন রেকর্ডের ডিফল্ট ঠিকানা</summary>
+      <div class="row2">
+        <div><label for="defVil">গ্রাম</label><input type="text" id="defVil"></div>
+        <div><label for="defPo">ডাকঘর</label><input type="text" id="defPo"></div>
+        <div><label for="defUp">উপজেলা</label><input type="text" id="defUp"></div>
+        <div><label for="defDi">জেলা</label><input type="text" id="defDi"></div>
+      </div>
+    </details>
+
+    <div class="panel">
+      <h2 id="formTitle">নতুন শিক্ষার্থী</h2>
+      <div id="recordFields"></div>
+      <div class="btns">
+        <button class="primary" id="btnSave">সংরক্ষণ</button>
+        <button id="btnNew">নতুন ফর্ম</button>
+      </div>
+    </div>
+
+    <details class="panel">
+      <summary>একসাথে অনেক রেকর্ড যোগ (পেস্ট)</summary>
+      <p class="hint">প্রতি লাইনে একজন। কমা বা ট্যাব দিয়ে আলাদা করুন:<br>নাম, পিতা, মাতা, জন্ম তারিখ, রোল, ফলাফল</p>
+      <textarea id="bulk" placeholder="রহিম উদ্দিন, করিম মিয়া, রহিমা বেগম, ০৫/০৩/২০১৪, ১, ৫.০০"></textarea>
+      <div class="btns"><button id="btnBulk">তালিকায় যোগ করুন</button></div>
+    </details>
+
+    <details class="panel">
+      <summary>Excel ফাইল থেকে রেকর্ড যোগ</summary>
+      <p class="hint">.xlsx, .xls বা .csv ফাইল বেছে নিয়ে কলামগুলোকে রেকর্ডের ফিল্ডের সঙ্গে মিলিয়ে নিন। ইম্পোর্ট করা রেকর্ডগুলো বর্তমান তালিকায় যোগ হবে; পুরোনো রেকর্ড বদলাবে না।</p>
+      <div class="spreadsheet-file-picker file-picker">
+        <input class="spreadsheet-file-input file-picker-input" type="file" id="spreadsheetFile" accept=".xlsx,.xls,.csv" aria-describedby="spreadsheetFileName">
+        <label class="spreadsheet-upload file-picker-label" for="spreadsheetFile">
+          <span class="spreadsheet-upload-icon file-picker-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14.5v3A2.5 2.5 0 0 0 7.5 20h9a2.5 2.5 0 0 0 2.5-2.5v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="spreadsheet-upload-copy file-picker-copy">
+            <strong>Excel ফাইল বেছে নিন</strong>
+            <small>.xlsx, .xls অথবা .csv · সর্বোচ্চ ২৫ MB</small>
+          </span>
+          <span class="spreadsheet-upload-arrow file-picker-arrow" aria-hidden="true">↗</span>
+        </label>
+        <p class="spreadsheet-file-name file-picker-name" id="spreadsheetFileName" role="status">এখনো কোনো ফাইল বেছে নেওয়া হয়নি</p>
+      </div>
+      <div id="spreadsheetSetup" hidden>
+        <label for="spreadsheetSheet">শিট</label>
+        <select id="spreadsheetSheet"></select>
+        <label><input type="checkbox" id="spreadsheetHasHeader" checked> প্রথম সারিতে কলামের নাম আছে</label>
+        <p class="hint">প্রতিটি রেকর্ড ফিল্ডের জন্য কোন কলাম ব্যবহার হবে তা বেছে নিন। নামের কলামটি অবশ্যই মিলিয়ে দিন।</p>
+        <div id="spreadsheetMapping"></div>
+        <div class="spreadsheet-preview" id="spreadsheetPreview" role="region" aria-label="Excel ডেটার প্রিভিউ" tabindex="0"></div>
+        <p class="hint" id="spreadsheetStatus" role="status"></p>
+        <div class="btns"><button class="primary" id="btnSpreadsheetImport" disabled>রেকর্ডগুলো যোগ করুন</button></div>
+      </div>
+    </details>
+  </aside>
+
+  <main>
+    <div class="panel">
+      <div class="topbar">
+        <h1>রেকর্ড তালিকা (<span id="cnt">০</span>)</h1>
+        <div class="btns" style="margin:0">
+          <button class="primary" id="btnPdfAll">সবগুলোর PDF</button>
+          <button id="btnPdfOne">এটির PDF</button>
+          <button id="btnPdfBlank">খালি ফর্ম PDF</button>
+          <button id="btnPrint">প্রিন্ট</button>
+          <button class="danger" id="btnClear">সব মুছুন</button>
+        </div>
+      </div>
+      <div class="list" id="list"></div>
+      <p class="hint" id="pdfStatus">PDF বাটনে চাপলে A4 ল্যান্ডস্কেপ PDF সেভ করার অনুমতি চাইবে। রেকর্ড ও টেমপ্লেট এই ব্রাউজারে সেভ থাকবে।</p>
+    </div>
+    <div id="previewWrap"><div id="previewBox"></div></div>
+  </main>
+</div>
+
+<div id="toast" role="status" hidden></div>
+<div id="printArea"></div>
+<div id="offscreen" aria-hidden="true" style="position:absolute;left:-99999px;top:0;width:297mm;pointer-events:none"></div>
+<script src="assets/xlsx.full.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
